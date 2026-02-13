@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Trial Balance — Coca-Cola Math Expo</title>
+  <meta name="description" content="Interactive educational website exploring Trial Balance and Balance Sheet concepts through The Coca-Cola Company — a Math Expo Project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-to-top" title="Back to Top">↑</button>
+
+<!-- ===== FLOATING DID-YOU-KNOW ===== -->
+<div id="floating-fact" class="floating-fact hidden">
+  <span class="fact-icon">💡</span>
+  <p id="fact-text"></p>
+  <button id="fact-close">×</button>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-brand">📊 Math Expo</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#trial-balance">Trial Balance</a>
+    <a href="#comparison">Analysis</a>
+    <a href="#balance-sheet">Balance Sheet</a>
+    <a href="#games">Games</a>
+  </div>
+</nav>
+
+<!-- ========== SECTION 1: HERO ========== -->
+<section id="hero" class="section hero-section">
+  <div class="hero-content fade-in">
+    <h1 class="hero-title">Understanding <span class="highlight">Trial Balance</span> Through Coca-Cola</h1>
+    <p class="hero-subtitle">Accounting + Mathematics Made Simple</p>
+
+    <!-- Animated Balance Scale -->
+    <div class="scale-container">
+      <div class="scale-beam" id="scale-beam">
+        <div class="scale-pan left-pan">
+          <span>Debits</span>
+          <div class="pan-amount" id="pan-debit">$200,000</div>
+        </div>
+        <div class="scale-fulcrum">⚖️</div>
+        <div class="scale-pan right-pan">
+          <span>Credits</span>
+          <div class="pan-amount" id="pan-credit">$200,000</div>
+        </div>
+      </div>
+      <div class="scale-balanced-text" id="balanced-text">✓ Balanced!</div>
+    </div>
+
+    <div class="intro-cards">
+      <div class="intro-card fade-in">
+        <h3>What is a Trial Balance?</h3>
+        <p>A Trial Balance is a report that lists all the accounts used by a company and their balances at a specific point in time. Think of it as a <strong>"check-up"</strong> to make sure the books are correct — every dollar debited somewhere must be credited somewhere else.</p>
+      </div>
+      <div class="intro-card fade-in">
+        <h3>Debit & Credit — Simply Explained</h3>
+        <p><strong>Debit (Left Side):</strong> Money coming <em>into</em> an account, or an increase in assets/expenses.<br>
+        <strong>Credit (Right Side):</strong> Money going <em>out</em> of an account, or an increase in liabilities/equity/revenue.<br><br>
+        The golden rule: <strong>Total Debits = Total Credits</strong>. Always.</p>
+      </div>
+    </div>
+
+    <!-- Tooltip Terms -->
+    <div class="tooltip-row fade-in">
+      <span class="tooltip-term" data-tip="Things a company owns — cash, equipment, inventory">📦 Assets</span>
+      <span class="tooltip-term" data-tip="What a company owes to others — loans, accounts payable">📋 Liabilities</span>
+      <span class="tooltip-term" data-tip="The owner's share of the company after liabilities are paid">🏦 Equity</span>
+      <span class="tooltip-term" data-tip="Income earned from selling goods or services">💰 Revenue</span>
+      <span class="tooltip-term" data-tip="Costs incurred to run the business — salaries, rent, utilities">💸 Expenses</span>
+    </div>
+
+    <a href="#trial-balance" class="btn-primary" id="start-learning-btn">🚀 Start Learning</a>
+  </div>
+</section>
+
+<!-- ========== SECTION 2: MONTHLY TRIAL BALANCES ========== -->
+<section id="trial-balance" class="section">
+  <div class="container">
+    <h2 class="section-title fade-in">📊 Monthly Trial Balances</h2>
+    <p class="section-desc fade-in">Explore Coca-Cola's Trial Balance from January to May — watch the company grow!</p>
+
+    <div class="month-tabs fade-in" id="month-tabs">
+      <button class="tab active" data-month="0">January</button>
+      <button class="tab" data-month="1">February</button>
+      <button class="tab" data-month="2">March</button>
+      <button class="tab" data-month="3">April</button>
+      <button class="tab" data-month="4">May</button>
+    </div>
+
+    <div class="trial-table-wrapper fade-in">
+      <div class="month-label" id="month-label">January 2025</div>
+      <table class="trial-table" id="trial-table">
+        <thead>
+          <tr>
+            <th>Account Name</th>
+            <th>Debit ($)</th>
+            <th>Credit ($)</th>
+          </tr>
+        </thead>
+        <tbody id="trial-tbody"></tbody>
+        <tfoot>
+          <tr class="totals-row" id="totals-row">
+            <td><strong>TOTALS</strong></td>
+            <td id="total-debit">—</td>
+            <td id="total-credit">—</td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="balance-status" id="balance-status"></div>
+    </div>
+
+    <button class="btn-secondary fade-in" id="compare-btn" onclick="document.getElementById('comparison').scrollIntoView({behavior:'smooth'})">📈 Compare All Months</button>
+  </div>
+</section>
+
+<!-- ========== SECTION 3: COMPARISON ANALYSIS ========== -->
+<section id="comparison" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title fade-in">📈 Month-over-Month Comparison</h2>
+    <p class="section-desc fade-in">See how Coca-Cola grew from January to May</p>
+
+    <div class="charts-grid fade-in">
+      <div class="chart-card">
+        <h3>Revenue Growth</h3>
+        <div class="bar-chart" id="chart-revenue"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Expense Comparison</h3>
+        <div class="bar-chart" id="chart-expenses"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Total Assets Growth</h3>
+        <div class="bar-chart" id="chart-assets"></div>
+      </div>
+    </div>
+
+    <div class="growth-stats fade-in" id="growth-stats"></div>
+  </div>
+</section>
+
+<!-- ========== SECTION 4: BALANCE SHEET ========== -->
+<section id="balance-sheet" class="section">
+  <div class="container">
+    <h2 class="section-title fade-in">🧾 From Trial Balance → Balance Sheet</h2>
+    <p class="section-desc fade-in">Watch accounts flow into their categories</p>
+
+    <div class="bs-controls fade-in">
+      <button class="btn-primary" id="generate-bs-btn">✨ Generate Balance Sheet</button>
+    </div>
+
+    <!-- Flying accounts animation area -->
+    <div class="bs-animation-area" id="bs-animation-area"></div>
+
+    <div class="bs-wrapper hidden" id="bs-wrapper">
+      <div class="bs-equation fade-in" id="bs-equation">
+        <div class="eq-box assets-box">
+          <h3>Assets</h3>
+          <div id="bs-assets-list"></div>
+          <div class="eq-total" id="bs-assets-total">$0</div>
+        </div>
+        <div class="eq-sign">=</div>
+        <div class="eq-box liabilities-box">
+          <h3>Liabilities</h3>
+          <div id="bs-liabilities-list"></div>
+          <div class="eq-total" id="bs-liabilities-total">$0</div>
+        </div>
+        <div class="eq-sign">+</div>
+        <div class="eq-box equity-box">
+          <h3>Equity</h3>
+          <div id="bs-equity-list"></div>
+          <div class="eq-total" id="bs-equity-total">$0</div>
+        </div>
+      </div>
+      <div class="bs-check hidden" id="bs-check">
+        <div class="check-line">Assets: <span id="check-assets">$0</span></div>
+        <div class="check-line">Liabilities + Equity: <span id="check-le">$0</span></div>
+        <div class="check-result" id="check-result"></div>
+      </div>
+      <p class="bs-explainer fade-in">The <strong>Balance Sheet</strong> shows that everything a company <em>owns</em> (Assets) is funded by what it <em>owes</em> (Liabilities) plus the owner's investment (Equity). Net Income from the Trial Balance (Revenue − Expenses) is added to Equity as Retained Earnings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 5: GAMES ========== -->
+<section id="games" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title fade-in">🎮 Interactive Games</h2>
+    <p class="section-desc fade-in">Test your accounting knowledge and earn points!</p>
+
+    <div class="score-display fade-in" id="score-display">
+      🏆 Score: <span id="total-score">0</span> / <span id="max-score">30</span>
+    </div>
+
+    <!-- Game Tabs -->
+    <div class="game-tabs fade-in" id="game-tabs">
+      <button class="game-tab active" data-game="game1">Debit or Credit</button>
+      <button class="game-tab" data-game="game2">Fix the Balance</button>
+      <button class="game-tab" data-game="game3">Growth Detective</button>
+    </div>
+
+    <!-- GAME 1 -->
+    <div class="game-panel active" id="game1">
+      <h3>💳 Debit or Credit Challenge</h3>
+      <p class="game-instructions">Is this account normally a Debit or Credit? Answer 10 questions!</p>
+      <div class="game-progress" id="g1-progress">Question <span id="g1-qnum">1</span>/10</div>
+      <div class="game-question-card" id="g1-card">
+        <div class="account-name" id="g1-account">—</div>
+        <div class="game-buttons">
+          <button class="btn-debit" id="g1-debit" onclick="game1Answer('debit')">⬅ Debit</button>
+          <button class="btn-credit" id="g1-credit" onclick="game1Answer('credit')">Credit ➡</button>
+        </div>
+        <div class="game-feedback" id="g1-feedback"></div>
+      </div>
+      <div class="game-result hidden" id="g1-result">
+        <h3 id="g1-result-title"></h3>
+        <p id="g1-result-msg"></p>
+        <button class="btn-secondary" onclick="resetGame1()">🔄 Play Again</button>
+      </div>
+    </div>
+
+    <!-- GAME 2 -->
+    <div class="game-panel" id="game2">
+      <h3>🔧 Fix the Trial Balance</h3>
+      <p class="game-instructions">Find and click the incorrect value to fix it! (+5 points per fix)</p>
+      <table class="trial-table game-table" id="g2-table">
+        <thead><tr><th>Account</th><th>Debit ($)</th><th>Credit ($)</th></tr></thead>
+        <tbody id="g2-tbody"></tbody>
+        <tfoot><tr class="totals-row"><td><strong>TOTALS</strong></td><td id="g2-total-debit">—</td><td id="g2-total-credit">—</td></tr></tfoot>
+      </table>
+      <div class="game-feedback" id="g2-feedback"></div>
+      <div class="game-result hidden" id="g2-result">
+        <h3>✅ Balance Fixed!</h3>
+        <p id="g2-result-msg"></p>
+      </div>
+    </div>
+
+    <!-- GAME 3 -->
+    <div class="game-panel" id="game3">
+      <h3>🔍 Growth Detective</h3>
+      <p class="game-instructions">Answer these analytical questions about Coca-Cola's data (+5 points each)</p>
+      <div id="g3-questions"></div>
+      <button class="btn-primary" id="g3-submit" onclick="submitGame3()">✅ Submit Answers</button>
+      <div class="game-feedback" id="g3-feedback"></div>
+    </div>
+
+    <!-- FINAL BADGE -->
+    <div class="final-badge hidden" id="final-badge">
+      <div class="badge-card">
+        <div class="badge-icon" id="badge-icon">🏅</div>
+        <h2 id="badge-title">Congratulations!</h2>
+        <p id="badge-msg"></p>
+        <div class="badge-score" id="badge-score"></div>
+        <button class="btn-primary" onclick="resetAllGames()">🔄 Play All Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 6: WHY IT MATTERS ========== -->
+<section id="why-it-matters" class="section">
+  <div class="container">
+    <h2 class="section-title fade-in">🏁 Why Trial Balance Matters</h2>
+    <div class="why-cards">
+      <div class="why-card fade-in">
+        <div class="why-icon">🔍</div>
+        <h3>Error Detection</h3>
+        <p>If debits don't equal credits, you know there's an error somewhere — it's a mathematical safety net for businesses.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📐</div>
+        <h3>Mathematics in Business</h3>
+        <p>Every transaction is an equation. Double-entry bookkeeping is algebra in action — both sides must always balance.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📊</div>
+        <h3>Financial Reporting</h3>
+        <p>Companies like Coca-Cola prepare trial balances before creating income statements and balance sheets shared with investors worldwide.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🌍</div>
+        <h3>Universal Language</h3>
+        <p>Whether in New York, Tokyo, or Mumbai — accounting follows the same mathematical principles. It's the universal language of business.</p>
+      </div>
+    </div>
+    <div class="closing-quote fade-in">
+      <p>"Accounting is <span class="highlight">Mathematics</span> in Action."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>Created for <strong>Math Expo Project</strong> • Understanding Trial Balance Through Coca-Cola 📊</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
